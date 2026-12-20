@@ -24,7 +24,7 @@ var stunnedProgress: int = 0
 func _ready():
 	SignalBus.hit_boss.connect(_on_hit_boss)
 	Globals.parryTimer.connect("timeout", on_parry_timer_timeout)
-	$AP.play('Idle')
+	$AP.play('Wakeup')
 	
 func _physics_process(delta: float) -> void:
 	if !isOnFloor:
@@ -44,7 +44,7 @@ func _physics_process(delta: float) -> void:
 		'Idle':
 			face_player()
 			if($AttackCooldownTimer.is_stopped()):
-				if false:
+				if true:
 					$AP.play('Idle')
 				else:
 					if(distanceToPlayer <= 250):
@@ -89,6 +89,9 @@ func _physics_process(delta: float) -> void:
 
 func _on_animation_finished(anim_name: StringName) -> void:
 	match anim_name:
+		'Wakeup':
+			$AP.play('Idle')
+			#$AP.play('Wakeup')
 		'Stomp':
 			#@todo play slowdown animation and slow down over time
 			$AP.play('Idle')
@@ -132,6 +135,7 @@ func throw_rock() -> void:
 	add_child(rock)
 	
 func hit_player(damage: int, hitVelocity: int, requireOnFloor: bool = false) -> void:
+	print("hit p")
 	if !$AttackCooldownTimer.is_stopped(): # check the attack wasn't already canceled from parry
 		return
 	$HitPlayerTimer.start()

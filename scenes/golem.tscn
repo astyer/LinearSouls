@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://dcjoexv5aerp"]
+[gd_scene load_steps=20 format=3 uid="uid://dcjoexv5aerp"]
 
 [ext_resource type="Script" uid="uid://bs8qqyhn31jur" path="res://golem.gd" id="1_3yl7p"]
 [ext_resource type="Texture2D" uid="uid://byux666a0elxf" path="res://sprites/golemBoss-Sheet.png" id="1_s80jd"]
@@ -7,7 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://p3eoqatqhigx" path="res://sfx/golem/pullrock.wav" id="5_22jjw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fay32"]
-size = Vector2(99, 47)
+size = Vector2(125.75, 47.75)
 
 [sub_resource type="Animation" id="Animation_86apg"]
 resource_name = "Idle"
@@ -466,6 +466,22 @@ tracks/1/keys = {
 "values": [PackedVector2Array(46, 0, 46, -20, 40, -26, 48, -48, 46, -66, 22, -90, -22, -92, -22, -64, -20, -40, -16, 0), PackedVector2Array(44, 0, 46, -20, 40, -30, 48, -46, 48, -64, 22, -90, -20, -90, -22, -64, -16, 0), PackedVector2Array(18.75, -0.25, 27.5, -46, -0.5, -82.25, -19.75, -81.75, -21.75, -50.25, -16.25, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_u0guc"]
+resource_name = "Wakeup"
+length = 1.7
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2i(0, 11), Vector2i(1, 11), Vector2i(2, 11), Vector2i(3, 11), Vector2i(4, 11), Vector2i(5, 11), Vector2i(6, 11), Vector2i(7, 11), Vector2i(8, 11), Vector2i(9, 11), Vector2i(10, 11), Vector2i(11, 11), Vector2i(12, 11), Vector2i(13, 11), Vector2i(14, 11), Vector2i(15, 11), Vector2i(16, 11)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_rnkic"]
 _data = {
 &"Idle": SubResource("Animation_86apg"),
@@ -478,10 +494,12 @@ _data = {
 &"RockSlam": SubResource("Animation_ws18y"),
 &"RockThrow": SubResource("Animation_6mudt"),
 &"Stomp": SubResource("Animation_5d8rx"),
-&"Stunned": SubResource("Animation_22jjw")
+&"Stunned": SubResource("Animation_22jjw"),
+&"Wakeup": SubResource("Animation_u0guc")
 }
 
 [node name="Golem" type="CharacterBody2D"]
+position = Vector2(-8, 0)
 scale = Vector2(4, 4)
 collision_layer = 4
 floor_block_on_wall = false
@@ -492,12 +510,12 @@ polygon = PackedVector2Array(6, 0, 24, -42, 8, -88, -8, -88, -24, -42, -10, 0)
 
 [node name="GolemSprite" type="Sprite2D" parent="."]
 material = ExtResource("2_w3tsi")
-position = Vector2(-27, -51)
+position = Vector2(-105, -51)
 texture = ExtResource("1_s80jd")
 centered = false
 offset = Vector2(-66, -130)
-hframes = 9
-vframes = 11
+hframes = 17
+vframes = 12
 
 [node name="StompArea2D" type="Area2D" parent="GolemSprite"]
 collision_layer = 8
@@ -505,7 +523,7 @@ collision_mask = 18
 
 [node name="StompHitbox" type="CollisionPolygon2D" parent="GolemSprite/StompArea2D"]
 visible = false
-position = Vector2(15, 51)
+position = Vector2(98, 51)
 polygon = PackedVector2Array(2.66667, 0, 2.66667, -40, -28, -54, -28, -32, -24, -20, -20, -14, -8, -2)
 disabled = true
 
@@ -515,7 +533,7 @@ collision_mask = 2
 
 [node name="JumpHitbox" type="CollisionShape2D" parent="GolemSprite/JumpArea2D"]
 visible = false
-position = Vector2(27.5, 26.5)
+position = Vector2(109.875, 26.875)
 shape = SubResource("RectangleShape2D_fay32")
 disabled = true
 
@@ -525,7 +543,7 @@ collision_mask = 18
 
 [node name="RockUpHitbox" type="CollisionPolygon2D" parent="GolemSprite/RockUpArea2D"]
 visible = false
-position = Vector2(3, 21)
+position = Vector2(86, 21)
 polygon = PackedVector2Array(-58, -96, -58, -80, -32, 30, 14, 30, 4, -92, -8, -114, -36, -120, -50, -110)
 disabled = true
 
@@ -536,7 +554,7 @@ collision_mask = 18
 
 [node name="RockSlamHitbox" type="CollisionPolygon2D" parent="GolemSprite/RockSlamArea2D"]
 visible = false
-position = Vector2(2, 46)
+position = Vector2(85, 46)
 polygon = PackedVector2Array(-28, -168, -56, -140, -62, -116, -64, -84, -62, -52, -62, -16, -52, -4, -42, 2, -18, 2, 0, -18, -2, -82, 10, -112, 50, -124, 66, -158, 32, -184)
 disabled = true
 
